@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هدية عيد ميلاد ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top, #2e1065, #120726 70%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px 16px;
+    }
+
+    .tag {
+      font-size: 0.95rem;
+      color: #e9d5ff;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-title {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #f472b6;
+      text-shadow: 0 0 24px rgba(244, 114, 182, 0.55);
+      margin-bottom: 8px;
+    }
+
+    .sub {
+      font-size: 1rem;
+      color: #ddd6fe;
+      margin-bottom: 26px;
+    }
+
+    .gift-box-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .gift-btn {
+      font-size: 4.5rem;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 28px;
+      width: 135px;
+      height: 135px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 12px 35px rgba(168, 85, 247, 0.35);
+      animation: floatGift 2.2s ease-in-out infinite;
+      transition: transform 0.25s ease;
+    }
+
+    .gift-btn:hover {
+      transform: scale(1.07);
+    }
+
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: #c4b5fd;
+    }
+
+    .message-card {
+      display: none;
+      margin-top: 18px;
+      background: rgba(24, 12, 48, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 26px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      animation: popIn 0.45s ease;
+    }
+
+    .message-card.show {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .cake {
+      font-size: 2.6rem;
+      margin-bottom: 12px;
+    }
+
+    .msg-text {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+
+    .celebrate-btn {
+      background: linear-gradient(90deg, #ec4899, #a855f7);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+
+  <div class="container">
+    <div class="tag">✨ هدية عيد ميلاد ✨</div>
+    <h1 class="hero-title">كل سنة وأنت طيب ❤️❤️</h1>
+    <p class="sub">في حاجة حلوة مستنياك جوه الهدية</p>
+
+    <div class="gift-box-wrap" id="giftWrap">
+      <button class="gift-btn" onclick="openGift()" aria-label="افتح الهدية">🎁</button>
+      <div class="hint">اضغط على الهدية لفتح المفاجأة</div>
+    </div>
+
+    <div class="message-card" id="card">
+      <div class="cake">🎂</div>
+      <div class="msg-text">
+        كل سنه وانت طيب يا حبيبي ❤️❤️<br />
+        كل سنه وانت مطلع عيني ومزعلني كده علي طول بس نعمل ايه حبيتك بقات 😂❤️❤️<br />
+        كل سنه واحنا مع بعض وقرفين بعض كده بس علي قلبنا زي العسل اكيد 😒😂<br /><br />
+        خلينا في الاهم ربنا يفرحني بيك دايما واشوفك احسن واسعد حد في الدنيا ويباركلي فيك ❤️ ❤️❤️ انت عارف مبعرفش ارغي في كلام حلو بس حبيت افرحك 🙃😂
+      </div>
+      <button class="celebrate-btn" onclick="burstConfetti(90)">احتفل تاني 🎉</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    let w, h, stars = [], confetti = [];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    for (let i = 0; i < 85; i++) {
+      stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.5,
+        s: Math.random() * 0.4 + 0.15,
+        a: Math.random()
+      });
+    }
+
+    function burstConfetti(count = 75) {
+      const colors = ["#f472b6", "#c084fc", "#38bdf8", "#facc15", "#fb7185", "#4ade80"];
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: w / 2 + (Math.random() - 0.5) * 80,
+          y: h / 2,
+          vx: (Math.random() - 0.5) * 10,
+          vy: (Math.random() - 0.8) * 10 - 2,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 1
+        });
+      }
+    }
+
+    function openGift() {
+      document.getElementById("giftWrap").style.display = "none";
+      document.getElementById("card").classList.add("show");
+      burstConfetti(110);
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+
+      for (const st of stars) {
+        st.y += st.s;
+        if (st.y > h) { st.y = 0; st.x = Math.random() * w; }
+        ctx.fillStyle = `rgba(255,255,255,${st.a})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.22;
+        c.rot += c.vRot;
+        c.life -= 0.012;
+
+        if (c.life <= 0) {
+          confetti.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(c.life, 0);
+        ctx.translate(c.x, c.y);
+        ctx.rotate((c.rot * Math.PI) / 180);
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.65);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
